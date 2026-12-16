@@ -4,11 +4,12 @@ A security assessment tool for testing leaked GCP API keys (AIza...).
 
 ## Overview
 
-This tool tests GCP API keys against 29 different Google APIs organized into 8 logical categories to determine potential security impact and cost exposure. It's designed for authorized security testing, penetration testing engagements, and demonstrating the severity of leaked API keys.
+This tool tests GCP API keys against 32 different Google APIs organized into 8 logical categories to determine potential security impact and cost exposure. It's designed for authorized security testing, penetration testing engagements, and demonstrating the severity of leaked API keys.
 
 ## Features
 
-- Tests **29 Google APIs** across **8 logical categories**
+- Tests **32 Google APIs** across **8 logical categories**
+- Portable across **macOS** and **Linux** (no GNU-only `grep -P` or `bc` dependency)
 - Generates security impact reports
 - Calculates potential cost impact per API (approximate costs at the time of script completion)
 - Identifies API restrictions
@@ -20,17 +21,19 @@ This tool tests GCP API keys against 29 different Google APIs organized into 8 l
 
 ```bash
 ./gcp-api-key-tester.sh AIzaSy...your_api_key_here
+# Optional: include Firebase project ID to also test Firebase Realtime Database
+./gcp-api-key-tester.sh AIzaSy...your_api_key_here my-gcp-project
 ```
 
 ---
 
 ## APIs Tested
 
-### Category 1: Google Maps Platform (8 APIs)
-Geocoding, Reverse Geocoding, Directions, Places, Static Maps, Distance Matrix, Time Zone, Roads
+### Category 1: Google Maps Platform (10 APIs)
+Geocoding, Reverse Geocoding, Routes API, Directions (Legacy), Places (New), Places (Legacy), Static Maps, Distance Matrix (Legacy), Time Zone, Roads
 
-### Category 2: Google Cloud AI/ML (7 APIs)
-Translation, Vision, Natural Language, Speech-to-Text, Text-to-Speech, Video Intelligence, Gemini
+### Category 2: Google Cloud AI/ML & Gemini (8 APIs)
+Translation, Vision, Natural Language, Speech-to-Text, Text-to-Speech, Video Intelligence, Gemini (List Models), Gemini (Generate Content - `gemini-2.5-flash`)
 
 ### Category 3: Workspace - LIMITED RISK (Public Resources Only) (3 APIs)
 **⚠️ Note:** These APIs only access PUBLIC resources with API keys. However, they still pose risk if organizations have accidentally public sensitive files and an attacker discovers the file/sheet/calendar IDs through other means (URLs in repos, leaked links, Google dorking, etc.).
@@ -42,8 +45,8 @@ Translation, Vision, Natural Language, Speech-to-Text, Text-to-Speech, Video Int
 ### Category 4: YouTube & Media (1 API)
 YouTube Data API v3
 
-### Category 5: Firebase & Databases (2 APIs)
-Firebase Realtime Database, Firebase Installations
+### Category 5: Firebase & Identity (2 APIs)
+Firebase Auth / Identity Toolkit, Firebase Realtime Database (when `FIREBASE_PROJECT_ID` is provided)
 
 ### Category 6: Google Cloud Infrastructure (1 API)
 Cloud Storage
